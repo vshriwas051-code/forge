@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="stage">#1B1C1F</color>
+    <color name="colorPrimary">#D1101D</color>
+    <color name="colorPrimaryDark">#1B1C1F</color>
+    <color name="colorAccent">#D1101D</color>
+</resources>
