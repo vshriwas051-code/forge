@@ -7,7 +7,7 @@ import { tidy, toUnit, fromUnit } from '../lib/plates'
 import { go } from '../lib/nav'
 import { own, preset, PRESETS } from '../lib/split'
 import { useStore } from '../lib/store'
-import hero from '../assets/hero.webp'
+import logo from '../assets/logo.svg'
 import type { Lang, Profile } from '../lib/types'
 import type { Look } from '../three/look'
 import { Icon, Seg } from '../ui/bits'
@@ -25,7 +25,6 @@ export function Onboarding() {
 
   if (step === 0) return (
     <div className="lang-page">
-      <img className="hero" src={hero} alt="" />
       <Mark />
       <div className="lang-list" role="radiogroup" aria-label="Language">
         {LANGS.map(([l, own, en], i) => <button key={l} role="radio" aria-checked={l === lang} lang={l} style={{ animationDelay: `${120 + i * 60}ms` }} onClick={() => { set({ lang: l as Lang }); thud(); setStep(1) }}><b>{own}</b><span>{en}</span><Icon n="next" /></button>)}
@@ -81,7 +80,5 @@ export function Onboarding() {
   )
 }
 
-/** The name between two plates. */
-export const Mark = () => (
-  <div className="mark"><svg viewBox="0 0 60 60" aria-hidden><rect x="0" y="27" width="60" height="6" className="m-bar" /><rect x="9" y="6" width="9" height="48" rx="2.5" className="m-red" /><rect x="21" y="14" width="6" height="32" rx="2" className="m-white" /><rect x="42" y="6" width="9" height="48" rx="2.5" className="m-red" /><rect x="33" y="14" width="6" height="32" rx="2" className="m-white" /></svg><b>Forge</b></div>
-)
+/** The name of the app, with the logo above it. */
+export const Mark = () => <div className="mark"><img src={logo} alt="" /><b>Forge</b></div>

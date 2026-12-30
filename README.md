@@ -1,3 +1,5 @@
+<p align="center"><img src="public/icon-192.png" width="112" alt="Forge logo"></p>
+
 # Forge
 
 **A gym log that builds a 3D version of you.** Log your sets, and the figure on your phone gains muscle exactly where you trained. Skip a muscle for weeks and it shrinks back.
@@ -71,8 +73,8 @@ Download `forge.apk` from the latest [release](../../releases/latest) on your ph
 The APK is built by [GitHub Actions](.github/workflows/android.yml) from this repository. To make a new one, push a tag:
 
 ```bash
-git tag v1.3.1
-git push origin v1.3.1
+git tag v1.3.2
+git push origin v1.3.2
 ```
 
 ### iPhone, or any phone without an APK
@@ -169,7 +171,7 @@ A few decisions worth knowing:
 - **Undo keeps whole states, not reversals.** Each step points to your data before and after it. Unchanged parts are shared, so 60 steps cost next to nothing and nothing can be undone halfway.
 - **Two figures, one body.** The exercise figure is the same mesh as yours. Its head is a smooth surface fitted through the skull and jaw with the nose, eyes, lips and ears left out. It is built in quiet moments after start-up, so the first exercise opens without a wait.
 - **Labels find their own place.** For every exercise the app samples where the body goes during a repetition, then puts each label close to its muscle and off the body.
-- **The artwork is the app.** The icon, start screen, split cards and exercise pictures are all rendered from the same 3D figures by `tools/render_art.py` and `tools/render_thumbs.py`.
+- **The artwork is the app.** Split cards and exercise pictures are rendered from the same 3D figures by `tools/render_art.py` and `tools/render_thumbs.py`. Every icon comes from one file, `src/assets/logo.svg`.
 
 ## Development
 
@@ -192,7 +194,7 @@ npm run build
 
 **Rebuild the body:** `python3 tools/build_body.py <makehuman>/makehuman/data public/data` needs numpy and scipy. The muscles are sculpted in `tools/sculpt.py`.
 
-**Redraw the icon and artwork:** run the dev server, then `python3 tools/render_art.py icons app store`.
+**Change the logo:** edit `src/assets/logo.svg` and `public/icon.svg`, then run `python3 tools/render_icons.py`.
 
 **Add a movement:** add an entry to `src/three/moves.ts`. Run the dev server and `python3 tools/render_thumbs.py` to redraw the pictures.
 
