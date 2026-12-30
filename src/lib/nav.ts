@@ -6,11 +6,13 @@ import type { Part } from './types'
 export type Tab = 'today' | 'split' | 'figure' | 'progress' | 'library'
 export type Page =
   | { p: 'parts'; date: string } | { p: 'list'; date: string; part: Part | null } | { p: 'exercise'; id: string; date: string }
-  | { p: 'finish'; date: string } | { p: 'day'; date: string } | { p: 'edit' } | { p: 'settings' }
+  | { p: 'finish'; date: string } | { p: 'day'; date: string } | { p: 'edit' } | { p: 'profile' } | { p: 'settings'; of: Section }
   | { p: 'build'; id: string } | { p: 'buildday'; id: string; i: number } | { p: 'pick'; id: string; i: number }
 
-interface Nav { tab: Tab; stack: Page[]; dir: 1 | -1 }
-export const useNav = create<Nav>(() => ({ tab: 'today', stack: [], dir: 1 }))
+export type Section = 'display' | 'workout' | 'language' | 'data' | 'about'
+interface Nav { tab: Tab; stack: Page[]; dir: 1 | -1; menu: boolean }
+export const useNav = create<Nav>(() => ({ tab: 'today', stack: [], dir: 1, menu: false }))
+export const openMenu = (menu: boolean) => useNav.setState({ menu })
 
 // The browser history mirrors the stack, so the Android back gesture and the browser back button just work.
 export const go = (page: Page) => { useNav.setState((s) => ({ stack: [...s.stack, page], dir: 1 })); history.pushState({ n: useNav.getState().stack.length }, '') }

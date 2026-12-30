@@ -21,7 +21,7 @@ export function act(text: string, vars?: Text[1], opt: { group?: string; quiet?:
 /** Records every change to your data. The states share their unchanged parts, so a step costs almost nothing. */
 export const watch = () => useStore.subscribe((s, p) => {
   if (moving || !s.loaded || !p.loaded) return
-  const changed = FIELDS.filter((k) => s[k] !== p[k]); if (!changed.length) return
+  const changed = FIELDS.filter((k) => k !== 'prefs' && s[k] !== p[k]); if (!changed.length) return
   if (!p.profile || !s.profile) { hint = null; useUndo.setState({ past: [], future: [], bar: null }); return } // set-up and "erase everything" are not steps
   const h = hint, text: Text = h?.text ?? [NAMES[changed[0]] ?? 'u_settings'], group = h ? h.group ?? '' : changed.join(), at = Date.now(); hint = null
   const { past } = useUndo.getState(), last = past[past.length - 1], quiet = h?.quiet ?? QUIET.has(text[0])
@@ -32,7 +32,7 @@ export const watch = () => useStore.subscribe((s, p) => {
 
 function go(from: 'past' | 'future') {
   const h = useUndo.getState(), step = h[from][h[from].length - 1]; if (!step) return false
-  moving = true; useStore.setState(from === 'past' ? step.was : step.now); moving = false
+  moving = true; useStore.setState({ ...(from === 'past' ? step.was : step.now), prefs: useStore.getState().prefs }); moving = false
   const rest = h[from].slice(0, -1), bar = { kind: from === 'past' ? 'undone' : 'redone', text: step.text, n: ++n } as const
   useUndo.setState(from === 'past' ? { past: rest, future: [...h.future, { ...step, at: 0 }], bar } : { future: rest, past: [...h.past, { ...step, at: 0 }], bar })
   return true

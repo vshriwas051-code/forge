@@ -64,6 +64,20 @@ The end of day check asks whether you went to the gym and ticks off the planned 
 
 Progress has week, month and year views with weight lifted, sets, gym days, an attendance calendar, sets per muscle, strength per exercise and body weight.
 
+### Menu and settings
+
+The menu button at the top left opens your profile and the app settings. The five main screens stay in the bar at the bottom.
+
+<img src="docs/menu.webp" alt="The menu, the profile page, display settings and the Today screen in dark mode">
+
+| Page | What you can change |
+| --- | --- |
+| My profile | Name, body weight, gender, age, height |
+| Display | Light, dark or same as the phone, text size, less motion, save battery |
+| Workout | Rest time, automatic rest timer, keep the screen on, vibration |
+| Language and units | Five languages, kg or lb |
+| Backup and data | Export, restore or erase everything |
+
 ## Install it on your phone
 
 ### Android
@@ -73,8 +87,8 @@ Download `forge.apk` from the latest [release](../../releases/latest) on your ph
 The APK is built by [GitHub Actions](.github/workflows/android.yml) from this repository. To make a new one, push a tag:
 
 ```bash
-git tag v1.3.2
-git push origin v1.3.2
+git tag v1.4.1
+git push origin v1.4.1
 ```
 
 ### iPhone, or any phone without an APK

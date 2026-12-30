@@ -14,7 +14,7 @@ import { MOVES, poseAt, type Move } from '../src/three/moves'
 
 const START = '2026-01-05' // a Monday
 const base = (days: Record<string, Day> = {}): Data => ({
-  v: 1, lang: 'en', unit: 'kg', rest: 90, figureName: '', custom: [], days, weights: { [START]: 75 }, split: preset('ppl'), mine: [], old: [],
+  prefs: { theme: 'light', text: 'm', calm: false, saver: false, haptics: true, autoRest: true, awake: true }, v: 1, lang: 'en', unit: 'kg', rest: 90, figureName: '', custom: [], days, weights: { [START]: 75 }, split: preset('ppl'), mine: [], old: [],
   look: { skin: '', hair: 'bald', hairColor: '', outfit: 'tee', beard: 'none' }, profile: { name: 'T', sex: 'male', born: 2000, height: 178, level: 0, started: START },
 })
 const bench = (kg: number, n = 5): Day => ({ gym: true, ex: [{ id: 'barbell-bench-press-medium-grip', sets: Array.from({ length: n }, () => [kg, 8] as [number, number]) }] })

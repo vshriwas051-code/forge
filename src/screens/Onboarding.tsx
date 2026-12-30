@@ -7,6 +7,7 @@ import { tidy, toUnit, fromUnit } from '../lib/plates'
 import { go } from '../lib/nav'
 import { own, preset, PRESETS } from '../lib/split'
 import { useStore } from '../lib/store'
+import hero from '../assets/hero.webp'
 import logo from '../assets/logo.svg'
 import type { Lang, Profile } from '../lib/types'
 import type { Look } from '../three/look'
@@ -25,6 +26,7 @@ export function Onboarding() {
 
   if (step === 0) return (
     <div className="lang-page">
+      <img className="hero" src={hero} alt="" />
       <Mark />
       <div className="lang-list" role="radiogroup" aria-label="Language">
         {LANGS.map(([l, own, en], i) => <button key={l} role="radio" aria-checked={l === lang} lang={l} style={{ animationDelay: `${120 + i * 60}ms` }} onClick={() => { set({ lang: l as Lang }); thud(); setStep(1) }}><b>{own}</b><span>{en}</span><Icon n="next" /></button>)}

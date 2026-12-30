@@ -7,10 +7,11 @@ import { back, go, swap } from '../lib/nav'
 import { fromUnit, toUnit } from '../lib/plates'
 import { nextUp, planOn } from '../lib/split'
 import { lastTime, mostTrained, records, score } from '../lib/stats'
+import { useAwake } from '../lib/look'
 import { useStore } from '../lib/store'
 import { PARTS, type Exercise, type Part, type SetEntry } from '../lib/types'
 import { act } from '../lib/undo'
-import { Icon, PartPic, Seg, Sheet, Thumb, TopBar, UndoButtons, useScrollMemory } from '../ui/bits'
+import { Icon, MenuButton, PartPic, Seg, Sheet, Thumb, TopBar, UndoButtons, useScrollMemory } from '../ui/bits'
 import { Guide } from '../ui/figure'
 import { Load, Stepper } from '../ui/inputs'
 import { Pins } from '../ui/pins'
@@ -52,7 +53,7 @@ export function ExerciseList({ part, date, tab, pick }: { part: Part | null; dat
   useEffect(() => setN(PAGE), [dq, eq, pt])
   return (
     <div className="screen plain">
-      {tab ? <header className="page-head"><h1>{t('exercises')}</h1></header> : <TopBar title={pick ? t('addExercises') : part ? t(partKey(part)) : t('exercises')} />}
+      {tab ? <header className="page-head"><MenuButton /><h1>{t('exercises')}</h1></header> : <TopBar title={pick ? t('addExercises') : part ? t(partKey(part)) : t('exercises')} />}
       <div className="filters">
         <label className="search"><Icon n="search" size={20} /><input type="search" value={q} placeholder={t('searchN', { n: pool.length })} onChange={(e) => setQ(e.target.value)} aria-label={t('search')} enterKeyHint="search" onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} /></label>
         {(tab || !part) && <div className="chips">{order.map((p) => <button key={p} aria-pressed={p === pt} onClick={() => { tap(); setPt(p === pt ? null : p); setEq('') }}>{t(partKey(p))}</button>)}</div>}
@@ -98,6 +99,7 @@ export function ExercisePage({ id, date }: { id: string; date: string }) {
   const plan = planOn(s, date), goal = plan.ex?.find((e) => e.id === id), met = !!goal && mine.length >= goal.sets, next = plan.ex ? nextUp(plan, s.days[date], id) : undefined
   const free: SetEntry = last?.sets[0] ?? (x.kind === 'weight' ? [startWeight(x), 10] : DEFAULTS[x.kind]), seed: SetEntry = mine[mine.length - 1] ?? (goal ? (x.kind === 'cardio' ? [goal.reps, free[1]] : [free[0], goal.reps]) : free)
   const [a, setA] = useState(seed[0]), [b, setB] = useState(seed[1]), [n, setN] = useState(1), [tab, setTab] = useState<'log' | 'how'>('log'), [edit, setEdit] = useState<number | null>(null), [rest, setRest] = useState<number | null>(null), [pr, setPr] = useState(0)
+  useAwake(s.prefs.awake)
   const setsRef = useRef<HTMLOListElement>(null)
   useEffect(() => { setsRef.current?.scrollTo({ left: 9999, behavior: 'smooth' }) }, [mine.length])
   const [how, setHow] = useState<string[] | null>(null)
@@ -108,7 +110,7 @@ export function ExercisePage({ id, date }: { id: string; date: string }) {
     const best = records(s.days, x, date), before = Math.max(best, ...mine.map((q) => score(x, q)))
     act(x.kind === 'cardio' ? 'u_cardio' : n > 1 ? 'u_sets' : 'u_set', { n: n > 1 ? n : mine.length + 1 }); s.addSets(date, id, [a, b], n); thud(); setN(1)
     if (best > 0 && score(x, [a, b]) > before + 0.01 && x.cat !== 's') { setPr(Date.now()); buzz() }
-    if (date === key() && x.kind !== 'cardio' && x.cat !== 's') setRest(Date.now() + s.rest * 1000)
+    if (s.prefs.autoRest && date === key() && x.kind !== 'cardio' && x.cat !== 's') setRest(Date.now() + s.rest * 1000)
   }
   const w = (v: number) => +toUnit(v, u).toFixed(2), setW = (v: number) => setA(+fromUnit(v, u).toFixed(3))
   const fields = (va: number, vb: number, onA: (v: number) => void, onB: (v: number) => void, big = true) => x.kind === 'cardio'

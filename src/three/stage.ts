@@ -35,7 +35,13 @@ class Stage {
   private goal: View = { yaw: 0.2, tilt: 0.05, target: new THREE.Vector3(0, 0.9, 0), dist: 6 }
   private fit: Fit = {}; private spin = 0; private wide = false; private shaped = ''; private glowGoal = 0; private snap = true
   private hq = location.search.includes('hq'); private slow = 0; private frames = 0; private dpr = Math.min(window.devicePixelRatio || 1, 2)
-  private reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  private phoneCalm = matchMedia('(prefers-reduced-motion: reduce)').matches; private reduced = this.phoneCalm
+  /** From the display settings: less motion, and a softer picture that uses less battery. */
+  prefer(calm: boolean, saver: boolean) {
+    this.reduced = calm || this.phoneCalm; const dpr = saver ? 1 : Math.min(window.devicePixelRatio || 1, 2)
+    if (saver !== this.saver) { this.saver = saver; this.dpr = dpr; this.resize() }
+  }
+  private saver = false
 
   constructor() {
     this.canvas.className = 'stage-canvas'
@@ -92,8 +98,8 @@ class Stage {
     this.sex = sex; const f = who === 'guide' ? this.coach() : this.me; if (who === 'guide') f.avatar.finish()
     if (this.who === who && this.avatar === f.avatar && f.avatar.group.parent) return
     this.who = who; this.scene.remove(this.avatar.group); this.avatar = f.avatar; this.rig = f.rig; this.rig.load = this.gym.load; this.scene.add(this.avatar.group); this.rig.release(1); this.blend = 1
-    const g = who === 'guide', L = this.lit; this.key.intensity = g ? L.key * 1.16 : L.key; this.key.color.set(g ? '#fff3e6' : '#fff8f1'); this.scene.environmentIntensity = g ? L.env * 0.38 : L.env; this.key.shadow.normalBias = g ? 0.046 : 0.022; this.key.shadow.bias = g ? -0.0016 : -0.0009
-    this.rimL.intensity = L.rimL * (g ? 1.25 : 1); this.rimR.intensity = L.rimR * (g ? 2.3 : 1); this.rimR.color.set(g ? '#ffb27a' : '#ffdcd6'); this.pool.color.set(g ? '#8a6a52' : '#ffffff')
+    const g = who === 'guide', L = this.lit; this.key.intensity = g ? L.key * 1.16 : L.key; this.key.color.set(g ? '#ffffff' : '#fff8f1'); this.scene.environmentIntensity = g ? L.env * 0.38 : L.env; this.key.shadow.normalBias = g ? 0.046 : 0.022; this.key.shadow.bias = g ? -0.0016 : -0.0009
+    this.rimL.intensity = L.rimL * (g ? 0.7 : 1); this.rimR.intensity = L.rimR * (g ? 1.1 : 1); this.rimR.color.set(g ? '#f1f1f2' : '#ffdcd6'); this.rimL.color.set(g ? '#f4f4f5' : '#e9f0ff'); this.pool.color.set(g ? '#74777d' : '#ffffff')
     this.snap = true; this.frame()
   }
   private lit = { key: 2.75, env: 0.62, rimL: 2.6, rimR: 1.3 }

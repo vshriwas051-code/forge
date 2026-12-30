@@ -24,7 +24,14 @@ export interface Split { preset: string; days: SplitDay[]; id?: string; name?: s
 /** What the plan used to be, up to and including a date, so past days keep the plan they had. */
 export interface OldPlan { until: string; split: Split }
 
+/** How the app looks and behaves. Not part of undo. */
+export interface Prefs {
+  theme: 'light' | 'dark' | 'auto'; text: 's' | 'm' | 'l'; calm: boolean; saver: boolean
+  haptics: boolean; autoRest: boolean; awake: boolean
+}
+
 export interface Data {
+  prefs: Prefs
   v: 1
   lang: Lang; unit: 'kg' | 'lb'; rest: number
   profile: Profile | null; look: Look; figureName: string

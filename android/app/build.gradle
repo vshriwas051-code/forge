@@ -7,8 +7,8 @@ android {
         applicationId "app.forge.gym"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode((System.getenv('VERSION_CODE') ?: '6').toInteger())
-        versionName "1.3.2"
+        versionCode((System.getenv('VERSION_CODE') ?: '8').toInteger())
+        versionName "1.4.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

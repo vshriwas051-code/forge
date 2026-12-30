@@ -28,6 +28,9 @@ with sync_playwright() as p:
     tab(2); fig = snap(g, 2500); g.locator('.poses button').nth(1).click(); flex = snap(g, 2500)
     tab(3); g.locator('.seg button').nth(1).click(); month = snap(g); g.locator('.seg button').nth(2).click(); year = snap(g); g.locator('.scroll').evaluate('e=>e.scrollTop=1080'); strength = snap(g)
     tab(4); lib = snap(g); tab(0); g.locator('.plan .cta').first.click(); lift = snap(g, 2600); g.locator('.cta-bar .cta').first.click(); logged = snap(g, 450)
+    g.go_back(); g.wait_for_timeout(500); g.locator('.menu-btn').click(); menu = snap(g, 900); g.locator('.who').click(); me = snap(g, 900); g.go_back(); g.wait_for_timeout(400)
+    g.locator('.menu-btn').click(); g.wait_for_timeout(400); g.locator('.drawer li button').nth(1).click(); g.wait_for_timeout(400); g.locator('.seg button').nth(1).click(); shown = snap(g, 700); g.go_back(); dark = snap(g, 1500)
+    phone([menu, me, shown, dark], 'docs/menu.webp')
     langs = []
     for l in ('hi', 'kn', 'ta', 'te'): g = page(l); g.wait_for_selector('.figure.ready', timeout=90000); langs.append(snap(g, 2000))
     phone([lang, body, look, split], 'docs/setup.webp'); phone([home, lift, logged, lib], 'docs/workout.webp'); phone([split, build, dayp, pick], 'docs/split.webp'); phone([fig, month, year, strength], 'docs/progress.webp'); phone(langs, 'docs/languages.webp'); phone([home, lift, fig], 'docs/hero.webp', 420)
@@ -47,7 +50,7 @@ with sync_playwright() as p:
     im = lambda u: Image.open(io.BytesIO(base64.b64decode(u.split(',')[1]))).convert('RGBA')
     def tile(fr): t = Image.new('RGBA', fr.size, '#35373c'); t.alpha_composite(fr); return t.convert('RGB')
     M = [('squat', 'barbell', 10), ('benchpress', 'barbell', 0), ('pullup', 'body only', 1), ('deadlift', 'barbell', 11), ('curl', 'dumbbell', 4), ('lateral', 'dumbbell', 2), ('pulldown', 'cable', 1), ('hangraise', 'body only', 7)]
-    pg.evaluate("guide('male',{})"); ember = Image.radial_gradient('L').resize((640, 640)).crop((110, 230, 410, 530)); warm = Image.composite(Image.new('RGB', (300, 300), '#0d0b0a'), Image.new('RGB', (300, 300), '#64493a'), ember.point(lambda v: min(255, int(v * 1.5))))
+    pg.evaluate("guide('male',{})"); ember = Image.radial_gradient('L').resize((640, 640)).crop((110, 230, 410, 530)); warm = Image.composite(Image.new('RGB', (300, 300), '#0b0c0d'), Image.new('RGB', (300, 300), '#44474d'), ember.point(lambda v: min(255, int(v * 1.5))))
     def lit(fr): t = warm.convert('RGBA'); t.alpha_composite(fr); return t.convert('RGB')
     dv = [.95, .9, 1, .8, .95, .95, .85, .85, .75, .75, .9, .8, .75]
     N = 30; frames = [Image.new('RGB', (1200, 600)) for _ in range(N)]; e = lambda x: x * x * (3 - 2 * x)

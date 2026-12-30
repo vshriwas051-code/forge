@@ -3,7 +3,7 @@ import { create } from 'zustand'
 import { currentSkin } from '../three/look'
 import { add, key } from './date'
 import { own, preset } from './split'
-import type { Data, Day, Exercise, Lang, Part, SetEntry, Split, SplitDay } from './types'
+import type { Data, Day, Exercise, Lang, Part, Prefs, SetEntry, Split, SplitDay } from './types'
 
 /** The app's first name lives on here, so data saved before the rename still opens. */
 const KEY = 'loha.data.v1'
@@ -12,6 +12,7 @@ const guess = () => { const l = (navigator.language || 'en').slice(0, 2) as Lang
 
 export const blank = (): Data => ({
   v: 1, lang: guess(), unit: 'kg', rest: 90, profile: null, figureName: '',
+  prefs: { theme: 'light', text: 'm', calm: false, saver: false, haptics: true, autoRest: true, awake: true },
   look: { skin: '#935f42', hair: 'fade', hairColor: '#0d0b0b', outfit: 'shorts', beard: 'none' },
   split: preset('ppl'), mine: [], old: [], days: {}, weights: {}, custom: [],
 })
@@ -19,6 +20,7 @@ export const blank = (): Data => ({
 interface Actions {
   loaded: boolean; saveError: boolean
   set: (p: Partial<Data>) => void
+  pref: (p: Partial<Prefs>) => void
   day: (date: string, fn: (d: Day) => Day) => void
   addSets: (date: string, id: string, set: SetEntry, times: number) => void
   editSet: (date: string, id: string, i: number, set: SetEntry | null) => void
@@ -43,6 +45,7 @@ function plan(s: Data, split: Split): Pick<Data, 'split' | 'old'> {
 export const useStore = create<Store>()((set) => ({
   ...blank(), loaded: false, saveError: false,
   set: (p) => set(p),
+  pref: (p) => set((s) => ({ prefs: { ...s.prefs, ...p } })),
   day: (date, fn) => set((s) => ({ days: { ...s.days, [date]: fn(s.days[date] ?? { ex: [] }) } })),
   addSets: (date, id, entry, times) => set((s) => {
     const d = s.days[date] ?? { ex: [] }, had = d.ex.find((e) => e.id === id), add = Array.from({ length: times }, () => [...entry] as SetEntry), now = Date.now()
@@ -63,7 +66,7 @@ export const useStore = create<Store>()((set) => ({
   replace: (d) => set({ ...blank(), ...d }),
 }))
 
-export const FIELDS: (keyof Data)[] = ['v', 'lang', 'unit', 'rest', 'profile', 'look', 'figureName', 'split', 'mine', 'old', 'days', 'weights', 'custom']
+export const FIELDS: (keyof Data)[] = ['v', 'lang', 'unit', 'rest', 'prefs', 'profile', 'look', 'figureName', 'split', 'mine', 'old', 'days', 'weights', 'custom']
 export const snapshot = (s: Data = useStore.getState()) => Object.fromEntries(FIELDS.map((k) => [k, s[k]])) as unknown as Data
 
 const sound = (s?: Split) => Array.isArray(s?.days) && (s.start ? s.days.length >= 2 && s.days.length <= 14 : s.days.length === 7) && s.days.every((d) => Array.isArray(d?.parts))
@@ -75,7 +78,7 @@ export function readBackup(x: unknown): Data | null {
   const out = { ...blank(), ...Object.fromEntries(FIELDS.filter((k) => k in d).map((k) => [k, d[k]])) } as Data
   // version 1.1 had one unnamed plan of your own
   if (out.split.preset === 'custom' && !out.split.id) { out.split = own('', out.split); out.mine = [out.split, ...out.mine] }
-  return { ...out, look: { ...out.look, skin: currentSkin(out.look.skin) } }
+  return { ...out, prefs: { ...blank().prefs, ...(d.prefs ?? {}) }, look: { ...out.look, skin: currentSkin(out.look.skin) } }
 }
 
 let timer = 0, dirty = false
@@ -99,5 +102,5 @@ export async function boot() {
   window.addEventListener('pagehide', () => void flush())
   navigator.storage?.persist?.().catch(() => {})
 }
-export const wipe = async () => { useStore.setState({ ...blank(), lang: useStore.getState().lang }); dirty = true; await flush() }
+export const wipe = async () => { useStore.setState({ ...blank(), lang: useStore.getState().lang, prefs: useStore.getState().prefs }); dirty = true; await flush() }
 export type { Part }

@@ -6,7 +6,7 @@ import { devOn, shapeOn, weightOn } from '../lib/growth'
 import { go } from '../lib/nav'
 import { useStore } from '../lib/store'
 import { PARTS, type Part } from '../lib/types'
-import { Icon } from '../ui/bits'
+import { Icon, MenuButton } from '../ui/bits'
 import { Figure, useTimeline } from '../ui/figure'
 import { WeighSheet } from './WeighSheet'
 
@@ -33,7 +33,7 @@ export function FigureScreen() {
     <div className="screen">
       <div className="stage-area fig-stage">
         <Figure shape={shapeOn(s, tl, date)} look={s.look} move={pose} morph={morph} turn={turn} glow={pick ? { [pick]: 1 } : null} fit={{ top: 0.1, bottom: n > 0 ? 0.13 : 0.04, shift: -0.07 }} label={t('figure')} />
-        <div className="fig-head"><div><h1>{s.figureName || p.name}</h1><p>{p.height} cm, {f.weight(kg)}</p></div><button className="icon-btn on-dark" onClick={() => go({ p: 'edit' })} aria-label={t('editFigure')}><Icon n="edit" /></button><button className="icon-btn on-dark" onClick={() => go({ p: 'settings' })} aria-label={t('settings')}><Icon n="gear" /></button></div>
+        <div className="fig-head"><MenuButton dark /><div><h1>{s.figureName || p.name}</h1><p>{p.height} cm, {f.weight(kg)}</p></div><button className="icon-btn on-dark" onClick={() => go({ p: 'edit' })} aria-label={t('editFigure')}><Icon n="edit" /></button></div>
         <div className="poses" role="radiogroup" aria-label={t('pose')}>{(['idle', 'biceps', 'flex'] as const).map((k) => <button key={k} role="radio" aria-checked={pose === k} onClick={() => { tap(); setPose(k); setTurn(null) }}>{t(`pose_${k}`)}</button>)}<button onClick={() => { tap(); setTurn(turn === 180 ? 0 : 180) }}>{turn === 180 ? t('front') : t('backSide')}</button></div>
         {n > 0 && <div className="time"><button className="play" onClick={play} aria-label={t('playGrowth')}><Icon n="play" size={20} /></button><input type="range" min={0} max={n} value={shown} aria-label={t('timeTravel')} aria-valuetext={f.day(seen, 'medium')} onChange={(e) => { stop(); setMorph(170); setAt(+e.target.value) }} style={{ '--v': `${(shown / n) * 100}%` } as React.CSSProperties} /><span>{shown === n ? t('today') : f.day(seen, 'medium')}</span></div>}
       </div>

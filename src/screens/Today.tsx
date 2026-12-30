@@ -10,7 +10,7 @@ import { attended, daysAgo, lastWorkout, mark, setCount, streak } from '../lib/s
 import { useStore } from '../lib/store'
 import { act } from '../lib/undo'
 import { Scene } from '../ui/art'
-import { Icon, Thumb } from '../ui/bits'
+import { Icon, MenuButton, Thumb } from '../ui/bits'
 import { Figure, useShape } from '../ui/figure'
 import { DayLabel, PartList } from './Split'
 import { WeighSheet } from './WeighSheet'
@@ -32,7 +32,7 @@ export function Today() {
     <div className="screen today">
       <div className="stage-area today-stage">
         <Figure shape={shape} look={s.look} move={plan.parts.length || sets ? 'idle' : 'resting'} fit={{ top: 0.12, bottom: 0.17 }} label={t('figure')} glow={sets ? Object.fromEntries([...trained].map((p) => [p, 1])) : null} />
-        <div className="today-head"><div><p>{f.day(today, 'long')}</p><h1>{s.profile!.name}</h1></div><div className="streak"><b>{run}</b><span>{t('streak')}</span></div></div>
+        <div className="today-head"><MenuButton dark /><div><p>{f.day(today, 'long')}</p><h1>{s.profile!.name}</h1></div><div className="streak"><b>{run}</b><span>{t('streak')}</span></div></div>
         <div className="week-strip">{Array.from({ length: 7 }, (_, i) => { const k = add(start, i), m = mark(s, k, today); return <button key={k} className={`wk ${m}${k === today ? ' now' : ''}`} disabled={k > today} onClick={() => go({ p: 'day', date: k })} aria-label={`${f.day(k, 'long')}: ${t(`mark_${m}`)}`}><span>{f.weekday(k)}</span><i>{m === 'done' ? <Icon n="check" size={16} /> : m === 'missed' ? <Icon n="close" size={14} /> : null}</i></button> })}</div>
       </div>
       <div className="panel">

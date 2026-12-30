@@ -8,7 +8,7 @@ import { useStore } from '../lib/store'
 import { PARTS, type Part, type Split, type SplitDay } from '../lib/types'
 import { act } from '../lib/undo'
 import { SplitArt } from '../ui/art'
-import { Icon, PartPic, Sheet, UndoButtons } from '../ui/bits'
+import { Icon, MenuButton, PartPic, Sheet, UndoButtons } from '../ui/bits'
 
 export const KNOWN = new Set(['push', 'pull', 'legs', 'rest', 'upper', 'lower', 'full', 'arms', 'chestback', 'shoulderarms', 'gymday', ...PARTS])
 export function useDayName() {
@@ -38,7 +38,7 @@ export function SplitScreen() {
   const card = (s: Split) => { const on = s.id ? s.id === split.id : !split.id && s.preset === split.preset; return <button key={s.id ?? s.preset} role="radio" aria-checked={on} className="split-card" onClick={() => pick(s)}><SplitArt id={s.id ? 'custom' : s.preset} /><b>{nameOf(s)}</b><span>{pace(s)}</span>{on && <i><Icon n="check" size={16} /></i>}</button> }
   return (
     <div className="screen plain">
-      <header className="page-head with-tools"><div><h1>{t('split')}</h1><p>{t('splitHint')}</p></div><UndoButtons /></header>
+      <header className="page-head with-tools"><MenuButton /><div><h1>{t('split')}</h1><p>{t('splitHint')}</p></div><UndoButtons /></header>
       <div className="scroll">
         <div className="split-cards" role="radiogroup" aria-label={t('split')}>
           <button className="split-card make" onClick={() => setMaking(true)}><i className="plus"><Icon n="plus" size={30} /></i><b>{t('makeOwn')}</b><span>{t('makeOwnHint')}</span></button>

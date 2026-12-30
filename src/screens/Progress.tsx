@@ -7,7 +7,7 @@ import { attended, mark, mostTrained, setCount, span, strengthLine, summarise, v
 import { useStore } from '../lib/store'
 import { Scene } from '../ui/art'
 import { PARTS } from '../lib/types'
-import { Count, Icon, Seg, Sheet, Thumb, useScrollMemory } from '../ui/bits'
+import { Count, Icon, MenuButton, Seg, Sheet, Thumb, useScrollMemory } from '../ui/bits'
 import { Bars, Line } from '../ui/charts'
 import { DayLabel } from './Split'
 import { WeighSheet } from './WeighSheet'
@@ -27,7 +27,7 @@ export function Progress() {
   const reset = (r: Range) => { setRange(r); setOff(0); setSel(null) }
   return (
     <div className="screen plain">
-      <header className="page-head"><h1>{t('progress')}</h1></header>
+      <header className="page-head"><MenuButton /><h1>{t('progress')}</h1></header>
       <div className="scroll pad-x" ref={ref}>
         <Seg label={t('period')} value={range} onChange={reset} options={[['week', t('week')], ['month', t('month')], ['year', t('year')]]} />
         <div className="period"><button className="icon-btn" onClick={() => { setOff(off - 1); setSel(null) }} aria-label={t('earlier')}><Icon n="back" /></button><b>{title}</b><button className="icon-btn" disabled={off >= 0} onClick={() => { setOff(off + 1); setSel(null) }} aria-label={t('later')}><Icon n="next" /></button></div>

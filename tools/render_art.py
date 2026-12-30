@@ -37,6 +37,8 @@ with sync_playwright() as p:
         sheet = Image.new('RGBA', (W * len(CARDS), H))
         for i, c in enumerate(CARDS): sheet.paste(pic(W, H, props=[], **c), (i * W, 0))
         sheet.save('src/assets/splits.webp', quality=84, method=6)
+        # welcome page: the mannequin, plain grey
+        pic(900, 1000, move='lateral', eq='dumbbell', t=.02, yaw=0, tilt=0, dist=3.3, at=[0, 1.26, 0], glow=None, props=[]).save('src/assets/hero.webp', quality=88, method=6)
         iron(True, 2.6, 4, .9); W, H = 760, 330; T = 1.5708
         S = [dict(yaw=.42, tilt=.15, dist=4.1, at=[0, .13, 0], props=[{'k': 'barbell', 'at': [0, .205, 0]}]),
              dict(yaw=.25, tilt=.17, dist=2.75, at=[.1, .16, .05], props=[{'k': 'kettlebell', 'at': [-.36, .245, .05], 'turn': [0, .4, 0]}, {'k': 'dumbbell', 'at': [.02, .056, .16], 'turn': [0, .35, 0]}, {'k': 'dumbbell', 'at': [.1, .056, -.12], 'turn': [0, -.2, 0]}, {'k': 'plate', 'at': [.52, .225, -.06], 'turn': [0, 1.05, .1]}, {'k': 'black', 'at': [.6, .218, -.2], 'turn': [0, 1.05, .16]}])]
